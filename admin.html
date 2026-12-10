@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Mann Ki Pasand Ka Khana</title>
+<style>
+:root{--m:#7a1f2b;--s:#f4a300}*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Poppins,sans-serif;background:#f4f1ee;color:#2b1a14}
+.login{max-width:360px;margin:12vh auto;background:#fff;padding:32px;border-radius:18px;box-shadow:0 10px 30px #0002;text-align:center}
+.login h2{color:var(--m);margin-top:0}
+input,textarea,select{width:100%;padding:10px;margin:5px 0;border:1px solid #d6ccc2;border-radius:8px;font-family:inherit}
+button{cursor:pointer;font-family:inherit}.btn{background:var(--m);color:#fff;border:0;padding:10px 20px;border-radius:8px;font-weight:600}.btn:hover{opacity:.9}
+.sm{border:0;border-radius:6px;padding:5px 11px;color:#fff;background:#2e7d32;margin-right:4px}.sm.r{background:#c62828}.sm.b{background:#1565c0}
+#app{display:none;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--m);color:#fff;padding:20px 0}aside h3{color:var(--s);padding:0 20px;margin-top:0}
+aside a{display:block;padding:12px 20px;color:#fff;cursor:pointer}aside a.on,aside a:hover{background:#00000030;border-left:4px solid var(--s)}
+main{padding:24px;overflow:auto}h2{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:16px 0}
+.stat{background:#fff;padding:18px;border-radius:14px;box-shadow:0 3px 10px #0001}.stat small{color:#7a6a60}.stat b{display:block;font-size:1.7rem;color:var(--m);margin-top:4px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 3px 10px #0001;margin-bottom:18px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;background:#faf5ef;padding:10px}td{padding:10px;border-bottom:1px solid #eee;vertical-align:top}
+.chart{display:flex;align-items:flex-end;gap:6px;height:180px;padding-top:10px}.bar{flex:1;background:linear-gradient(var(--s),var(--m));border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:.7rem;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.pill{padding:3px 10px;border-radius:20px;font-size:.78rem;background:#eee}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.err{color:#c62828}img.t{width:44px;height:44px;border-radius:8px;object-fit:cover}.e{font-size:1.8rem}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:0}aside h3{display:none}}
+</style></head><body>
+<div class="login" id="login"><h2>🍽️ Admin Login</h2><p style="color:#777;margin-top:-8px">Mann Ki Pasand Ka Khana</p>
+<input id="u" placeholder="Username" value="admin"><input id="p" type="password" placeholder="Password" onkeydown="if(event.key=='Enter')go()">
+<button class="btn" style="width:100%;margin-top:8px" onclick="go()">Login</button><p class="err" id="le"></p><small style="color:#999">Demo: admin / admin123</small></div>
+<div id="app"><aside><h3>Admin Panel</h3><a data-t="dash" class="on">📊 Dashboard & Sales</a><a data-t="orders">📦 Orders</a><a data-t="foods">🍔 Food Menu</a><a data-t="cust">👥 Customers</a><a data-t="rev">⭐ Reviews</a><a href="/">🌐 View Website</a><a onclick="logout()">🚪 Logout</a></aside><main id="main"></main></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let T=localStorage.mkpT||'',tab='dash',period='daily',foods=[];
+async function api(u,m='GET',b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json','X-Token':T},body:b?JSON.stringify(b):undefined});
+ if(r.status==401&&!u.includes('login')){logout();throw 0}return r.json()}
+async function go(){const r=await api('/api/admin/login','POST',{username:$('u').value,password:$('p').value});
+ if(r.token){T=localStorage.mkpT=r.token;start()}else $('le').textContent=r.error}
+function logout(){localStorage.removeItem('mkpT');location.reload()}
+function start(){$('login').style.display='none';$('app').style.display='grid';show('dash')}
+document.querySelectorAll('aside a[data-t]').forEach(a=>a.onclick=()=>show(a.dataset.t));
+function show(t){tab=t;document.querySelectorAll('aside a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t==t));({dash,orders,foods:foodsV,cust,rev})[t]()}
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const itemsStr=o=>o.items.map(i=>`${esc(i.food_name)} ×${i.qty}`).join(', ');
+async function dash(){const r=await api('/api/admin/report?period='+period),mx=Math.max(1,...r.chart.map(c=>c.revenue));
+ $('main').innerHTML=`<h2>Dashboard & Sales Report</h2><select style="width:200px" onchange="period=this.value;dash()">${['daily','weekly','monthly'].map(p=>`<option value="${p}" ${p==period?'selected':''}>${p[0].toUpperCase()+p.slice(1)} report</option>`).join('')}</select>
+ <div class="cards"><div class="stat"><small>Total Revenue</small><b>${inr(r.revenue)}</b></div><div class="stat"><small>Total Orders</small><b>${r.count}</b></div><div class="stat"><small>Average Order Value</small><b>${inr(r.avg)}</b></div></div>
+ <div class="panel"><b>Revenue by day</b><div class="chart">${r.chart.map(c=>`<div class="bar" style="height:${c.revenue/mx*100}%" data-t="${c.day}: ${inr(c.revenue)}"></div>`).join('')}</div></div>
+ <div class="panel"><b>Order details (cancelled orders excluded)</b><table><tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Status</th><th>Amount</th></tr>${r.orders.map(o=>`<tr><td>${o.id}</td><td>${o.created_at}</td><td>${esc(o.cname)}<br><small>${esc(o.phone)}</small></td><td>${itemsStr(o)}</td><td><span class="pill">${o.status}</span></td><td><b>${inr(o.total)}</b></td></tr>`).join('')||'<tr><td colspan=6>No orders in this period.</td></tr>'}</table></div>`}
+async function orders(){const os=await api('/api/admin/orders'),S=['Pending','Preparing','Out for Delivery','Delivered','Cancelled'];
+ $('main').innerHTML=`<h2>Order Management</h2><div class="panel"><table><tr><th>#</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Payment Status</th><th>Order Status</th></tr>${os.map(o=>`<tr><td>${o.id}</td><td>${o.created_at}</td><td>${esc(o.cname)}<br><small>${esc(o.phone)}<br>${esc(o.address)}</small></td><td>${itemsStr(o)}</td><td><b>${inr(o.total)}</b></td><td>${esc(o.payment_method||'COD')}</td><td><span class="pill">${esc(o.payment_status||'Pending')}</span>${o.razorpay_payment_id?`<br><small>${esc(o.razorpay_payment_id)}</small>`:''}</td><td><select onchange="setSt(${o.id},this.value)">${S.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan=8>No orders yet.</td></tr>'}</table></div>`}
+async function setSt(id,s){await api('/api/admin/orders/'+id,'PUT',{status:s})}
+async function foodsV(){foods=await api('/api/admin/foods'.replace('admin/','')),eid=null;
+ $('main').innerHTML=`<h2>Food Management</h2><div class="panel"><b id="ft">Add new food item</b><div class="f"><input id="fn" placeholder="Name"><input id="fp" type="number" placeholder="Price ₹"><input id="fc" placeholder="Category"><input id="fe" placeholder="Emoji (e.g. 🍕)"></div><input id="fi" placeholder="Image URL (optional – replaces emoji)"><textarea id="fd" rows="2" placeholder="Description"></textarea><button class="btn" onclick="saveFood()">Save</button> <button class="btn" style="background:#777" onclick="foodsV()">Clear</button></div>
+ <div class="panel"><table><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr>${foods.map(f=>`<tr><td>${f.image?`<img class="t" src="${esc(f.image)}">`:`<span class="e">${esc(f.emoji)}</span>`}</td><td><b>${esc(f.name)}</b><br><small>${esc(f.description)}</small></td><td>${esc(f.category)}</td><td>${inr(f.price)}</td><td><button class="sm b" onclick="editFood(${f.id})">Edit</button><button class="sm r" onclick="delFood(${f.id})">Delete</button></td></tr>`).join('')}</table></div>`}
+let eid=null;
+function editFood(id){const f=foods.find(x=>x.id==id);eid=id;$('ft').textContent='Edit: '+f.name;$('fn').value=f.name;$('fp').value=f.price;$('fc').value=f.category;$('fe').value=f.emoji;$('fi').value=f.image;$('fd').value=f.description;scrollTo(0,0)}
+async function saveFood(){const b={name:$('fn').value.trim(),price:$('fp').value,category:$('fc').value,emoji:$('fe').value,image:$('fi').value,description:$('fd').value};
+ if(!b.name||!b.price)return alert('Name and price are required');
+ await api('/api/admin/foods'+(eid?'/'+eid:''),eid?'PUT':'POST',b);foodsV()}
+async function delFood(id){if(confirm('Delete this item?')){await api('/api/admin/foods/'+id,'DELETE');foodsV()}}
+async function cust(){const cs=await api('/api/admin/customers');
+ $('main').innerHTML=`<h2>Customer Management</h2><div class="panel"><table><tr><th>Customer</th><th>Phone</th><th>Address</th><th>Orders</th><th>Total Spent</th></tr>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.address)}</td><td><details><summary>${c.orders.length} order(s)</summary>${c.orders.map(o=>`<div style="margin:6px 0;font-size:.82rem">#${o.id} • ${o.created_at} • ${o.status} • <b>${inr(o.total)}</b><br>${itemsStr(o)}</div>`).join('')}</details></td><td><b>${inr(c.spent)}</b></td></tr>`).join('')||'<tr><td colspan=5>No customers yet.</td></tr>'}</table></div>`}
+async function rev(){const rs=await fetch('/api/reviews').then(r=>r.json());
+ $('main').innerHTML=`<h2>Customer Reviews</h2><div class="panel"><table><tr><th>Name</th><th>Rating</th><th>Comment</th><th>Date</th><th></th></tr>${rs.map(r=>`<tr><td>${esc(r.name)}</td><td style="color:#f4a300">${'★'.repeat(r.rating)}</td><td>${esc(r.comment)}</td><td>${r.created_at.slice(0,10)}</td><td><button class="sm r" onclick="delRev(${r.id})">Delete</button></td></tr>`).join('')}</table></div>`}
+async function delRev(id){if(confirm('Delete review?')){await api('/api/admin/reviews?id='+id,'DELETE');rev()}}
+if(T)start();
+</script></body></html>
