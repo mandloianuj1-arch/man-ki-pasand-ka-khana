@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mann Ki Pasand Ka Khana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#7a1f2b;--m2:#a62e3d;--s:#f4a300;--c:#fff8ee;--d:#2b1a14;--g:#6b5a52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,sans-serif;background:var(--c);color:var(--d)}
+h1,h2,.logo{font-family:'Playfair Display',serif}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;background:rgba(122,31,43,.97);color:#fff;box-shadow:0 2px 12px #0003}
+.logo{font-size:1.25rem;font-weight:900;color:var(--s)}nav a{color:#fff;text-decoration:none;margin-left:22px;font-weight:500}
+nav a:hover{color:var(--s)}.cartbtn{background:var(--s);color:var(--d);border:0;padding:9px 18px;border-radius:30px;font-weight:600;cursor:pointer;margin-left:22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:70px 5%;background:linear-gradient(135deg,#7a1f2b,#c0392b 60%,#f4a300);color:#fff;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:0 0 14px;line-height:1.1}.hero p{font-size:1.1rem;opacity:.92;max-width:520px}
+.btn{display:inline-block;background:var(--s);color:var(--d);padding:13px 30px;border-radius:40px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+.plate{font-size:11rem;text-align:center;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 20px #0005)}
+@keyframes float{50%{transform:translateY(-22px) rotate(4deg)}}
+.fade{animation:fade .7s both}@keyframes fade{from{opacity:0;transform:translateY(25px)}}
+.strip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px;background:#fff;padding:22px 5%;box-shadow:0 4px 18px #0001;font-weight:600;color:var(--m)}
+section{padding:60px 5%}h2{font-size:2.2rem;text-align:center;margin:0 0 6px;color:var(--m)}.sub{text-align:center;color:var(--g);margin-bottom:30px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{border:2px solid var(--m);background:none;color:var(--m);padding:8px 20px;border-radius:30px;cursor:pointer;font-weight:500;font-family:inherit}
+.tab.on,.tab:hover{background:var(--m);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px #0001;transition:.3s;animation:fade .6s both}
+.card:hover{transform:translateY(-8px);box-shadow:0 14px 30px #0003}
+.img{height:170px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;background-size:cover;background-position:center;transition:.4s}
+.card:hover .img{transform:scale(1.08)}.imgw{overflow:hidden}
+.card .b{padding:16px}.card h3{margin:0 0 6px}.card p{color:var(--g);font-size:.88rem;margin:0 0 12px;min-height:40px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-size:1.2rem;font-weight:600;color:var(--m)}
+.add{background:var(--m);color:#fff;border:0;border-radius:25px;padding:8px 18px;cursor:pointer;font-family:inherit}.add:hover{background:var(--m2)}
+.cat{font-size:.72rem;background:#fde9c4;color:#8a5a00;padding:2px 10px;border-radius:20px}
+#drawer{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100%;background:#fff;z-index:50;box-shadow:-8px 0 30px #0004;transition:.35s;display:flex;flex-direction:column}
+#drawer.open{right:0}#drawer header{background:var(--m);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;font-weight:600}
+#items{flex:1;overflow:auto;padding:14px 20px}.ci{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
+.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--m);background:#fff;cursor:pointer}.q span{margin:0 8px}
+#chk{padding:14px 20px;border-top:1px solid #eee;background:#fffaf1}
+input,textarea,select{width:100%;padding:10px 12px;margin:5px 0;border:1px solid #d9cfc4;border-radius:10px;font-family:inherit;font-size:.95rem}
+.msg{padding:10px;border-radius:10px;margin-top:8px;font-size:.9rem}.ok{background:#e3f7e6;color:#17692b}.er{background:#fde4e4;color:#a11}
+.rv{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;max-width:1000px;margin:auto}.box{background:#fff;padding:22px;border-radius:20px;box-shadow:0 6px 20px #0001}
+.stars span{font-size:2rem;cursor:pointer;color:#ccc}.stars span.on{color:var(--s)}
+.rl{max-height:420px;overflow:auto}.r{padding:12px 0;border-bottom:1px solid #eee}.r b{color:var(--m)}.r small{color:var(--g)}
+footer{background:var(--d);color:#e8d9cc;text-align:center;padding:30px 5%}footer b{color:var(--s)}
+@media(max-width:800px){.hero,.rv{grid-template-columns:1fr}.plate{font-size:7rem}nav a.l{display:none}}
+</style></head><body>
+<nav><div class="logo">🍽️ Mann Ki Pasand Ka Khana</div><div><a class="l" href="#menu">Menu</a><a class="l" href="#reviews">Reviews</a><a class="l" href="/admin">Admin</a><button class="cartbtn" onclick="drawer(1)">🛒 Cart (<span id="cc">0</span>)</button></div></nav>
+<div class="hero"><div class="fade"><h1>Khana wahi,<br>jo <span style="color:#ffd46b">mann ko bhaye</span></h1><p>Fresh, flavourful and freshly cooked dishes — from authentic Dal Bafla to crispy dosas and sweet desserts. Order online and enjoy!</p><br><a class="btn" href="#menu">Order Now</a></div><div class="plate">🍛</div></div>
+<div class="strip"><span>⭐ Loved by customers</span><span>🚚 Fast delivery</span><span>🌿 Fresh ingredients</span><span>💳 Easy ordering</span></div>
+<section id="menu"><h2>Our Menu</h2><div class="sub">Choose your favourites and add them to the cart</div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section id="reviews" style="background:#fdf0dc"><h2>Customer Reviews</h2><div class="sub">Share your experience with us</div>
+<div class="rv"><div class="box"><h3 style="margin-top:0">Write a review</h3><input id="rn" placeholder="Your name"><div class="stars" id="stars"></div><textarea id="rc" rows="4" placeholder="Your feedback"></textarea><button class="btn" onclick="postReview()">Submit Review</button><div id="rm"></div></div>
+<div class="box"><h3 style="margin-top:0">What people say <small id="avg" style="color:var(--g)"></small></h3><div class="rl" id="rl"></div></div></div></section>
+<footer><b>Mann Ki Pasand Ka Khana</b><br>Open daily 10:00 AM – 11:00 PM • Jabalpur, Madhya Pradesh<br><small>MCA Minor Project by Anuj Mandloi</small></footer>
+<div id="drawer"><header><span>Your Cart</span><span style="cursor:pointer" onclick="drawer(0)">✕</span></header><div id="items"></div>
+<div id="chk"><div class="row"><b>Total</b><b id="tot" class="price">₹0</b></div><input id="cn" placeholder="Full name"><input id="cp" placeholder="10-digit phone" maxlength="10"><textarea id="ca" rows="2" placeholder="Delivery address"></textarea><label style="display:block;margin:8px 0 4px;font-weight:600">Payment method</label><label style="display:block"><input style="width:auto" type="radio" name="paymethod" value="COD" checked> Cash on Delivery</label><label style="display:block"><input style="width:auto" type="radio" name="paymethod" value="RAZORPAY"> Pay Online (UPI / Cards / Net Banking)</label><button class="btn" style="width:100%;margin-top:10px" onclick="placeOrder()">Continue to Payment</button><div id="om"></div></div></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=['#ffd9a0,#f4a300','#ffc2b8,#e0644f','#c8e6b0,#6aa84f','#f9d1e5,#d9679a','#c4dcf7,#5b8fd6','#e6d3f5,#8e5bc7'];
+let foods=[],cart={},cat='All',rating=0;
+const api=async(u,o)=>{const r=await fetch(u,o&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});return r.json()};
+async function load(){foods=await api('/api/foods');const cs=['All',...new Set(foods.map(f=>f.category))];
+ $('tabs').innerHTML=cs.map(c=>`<button class="tab ${c==cat?'on':''}" onclick="cat='${c}';load2()">${esc(c)}</button>`).join('');render()}
+const load2=()=>load();
+function render(){$('grid').innerHTML=foods.filter(f=>cat=='All'||f.category==cat).map((f,i)=>`<div class="card" style="animation-delay:${i*.05}s"><div class="imgw"><div class="img" style="${f.image?`background-image:url('${esc(f.image)}')`:`background:linear-gradient(135deg,${G[f.id%G.length]})`}">${f.image?'':esc(f.emoji)}</div></div><div class="b"><span class="cat">${esc(f.category)}</span><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="row"><span class="price">₹${f.price}</span><button class="add" onclick="add(${f.id})">+ Add</button></div></div></div>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;upd();drawer(1)}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];upd()}
+function upd(){let t=0,n=0;$('items').innerHTML=Object.keys(cart).map(id=>{const f=foods.find(x=>x.id==id);if(!f)return'';t+=f.price*cart[id];n+=cart[id];
+ return`<div class="ci"><div><b>${esc(f.name)}</b><br><small>₹${f.price}</small></div><div class="q"><button onclick="chg(${id},-1)">−</button><span>${cart[id]}</span><button onclick="chg(${id},1)">+</button></div><b>₹${f.price*cart[id]}</b></div>`}).join('')||'<p style="text-align:center;color:#999;margin-top:40px">Your cart is empty 🍽️</p>';
+ $('tot').textContent='₹'+t;$('cc').textContent=n}
+const drawer=o=>$('drawer').classList.toggle('open',!!o);
+async function placeOrder(){
+ const items=Object.keys(cart).map(id=>({id:+id,qty:cart[id]}));
+ const customer={name:$('cn').value,phone:$('cp').value,address:$('ca').value,items};
+ const method=document.querySelector('input[name="paymethod"]:checked').value;
+ if(!items.length){$('om').innerHTML='<div class="msg er">Your cart is empty.</div>';return}
+ if(method==='COD'){
+   const r=await api('/api/orders',{...customer,payment_method:'COD'});
+   $('om').innerHTML=r.ok?`<div class="msg ok">✅ Order #${r.order_id} placed! Total ₹${r.total}. Pay when your order arrives.</div>`:`<div class="msg er">${esc(r.error)}</div>`;
+   if(r.ok){cart={};upd()} return;
+ }
+ const r=await api('/api/payments/create-order',customer);
+ if(!r.ok){$('om').innerHTML=`<div class="msg er">${esc(r.error||'Could not start online payment.')}</div>`;return}
+ const options={key:r.key_id,amount:r.amount,currency:r.currency,name:'Mann Ki Pasand Ka Khana',description:'Restaurant Order #'+r.order_id,order_id:r.razorpay_order_id,prefill:{name:customer.name,contact:customer.phone},theme:{color:'#7a1f2b'},
+   handler:async function(response){
+     const verified=await api('/api/payments/verify',{order_id:r.order_id,...response});
+     $('om').innerHTML=verified.ok?`<div class="msg ok">✅ Payment successful! Order #${verified.order_id} is confirmed. Thank you!</div>`:`<div class="msg er">${esc(verified.error||'Payment verification pending. Please contact the restaurant.')}</div>`;
+     if(verified.ok){cart={};upd()}
+   },modal:{ondismiss:function(){$('om').innerHTML='<div class="msg er">Payment window closed. Your online order is not confirmed until payment succeeds.</div>'}}
+ };
+ const checkout=new Razorpay(options);checkout.on('payment.failed',function(resp){$('om').innerHTML=`<div class="msg er">Payment failed: ${esc(resp.error.description||'Please try again.')}</div>`});checkout.open();
+}
+$('stars').innerHTML=[1,2,3,4,5].map(i=>`<span data-i="${i}">★</span>`).join('');
+$('stars').onclick=e=>{if(e.target.dataset.i){rating=+e.target.dataset.i;[...$('stars').children].forEach((s,i)=>s.classList.toggle('on',i<rating))}};
+async function postReview(){const r=await api('/api/reviews',{name:$('rn').value,rating,comment:$('rc').value});
+ $('rm').innerHTML=r.ok?'<div class="msg ok">Thanks for your feedback! 💛</div>':`<div class="msg er">${esc(r.error)}</div>`;
+ if(r.ok){$('rn').value=$('rc').value='';rating=0;[...$('stars').children].forEach(s=>s.classList.remove('on'));reviews()}}
+async function reviews(){const rs=await api('/api/reviews');
+ $('avg').textContent=rs.length?`(${(rs.reduce((a,r)=>a+r.rating,0)/rs.length).toFixed(1)}★ from ${rs.length} reviews)`:'';
+ $('rl').innerHTML=rs.map(r=>`<div class="r"><b>${esc(r.name)}</b> <span style="color:#f4a300">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><br>${esc(r.comment)}<br><small>${esc(r.created_at.slice(0,10))}</small></div>`).join('')||'No reviews yet.'}
+load().then(upd);reviews();
+</script></body></html>
