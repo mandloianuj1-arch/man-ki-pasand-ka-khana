@@ -256,10 +256,12 @@ class H(BaseHTTPRequestHandler):
                 c.execute('DELETE FROM reviews WHERE id=?', (q['id'][0],)); c.commit(); return self.send({'ok': True})
             self.send({'error': 'Not found'}, 404)
         finally:
-            c.close()
+            c.close()if __name__ == '__main__':
+
 
 if __name__ == '__main__':
     init()
-    print('Mann Ki Pasand Ka Khana running. Admin panel: http://localhost:8000/admin')
-    server = ThreadingHTTPServer(('127.0.0.1', 8000), H)
+    port = int(os.environ.get('PORT', 8000))
+    print(f'Mann Ki Pasand Ka Khana running on port {port}')
+    server = ThreadingHTTPServer(('0.0.0.0', port), H)
     server.serve_forever()
