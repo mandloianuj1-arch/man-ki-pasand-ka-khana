@@ -256,7 +256,7 @@ class H(BaseHTTPRequestHandler):
                 c.execute('DELETE FROM reviews WHERE id=?', (q['id'][0],)); c.commit(); return self.send({'ok': True})
             self.send({'error': 'Not found'}, 404)
         finally:
-            c.close()if __name__ == '__main__':
+            c.close()
 
 
 if __name__ == '__main__':
