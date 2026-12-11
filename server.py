@@ -154,6 +154,9 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); p = u.path; q = parse_qs(u.query)
         try:
             if p.startswith('/api/'): return self.api(m, p, q)
+            if p == '/robots.txt':
+                with open(os.path.join(BASE, 'static', 'robots.txt'), 'rb') as fh:
+                    return self.send(fh.read(), 200, 'text/plain; charset=utf-8')
             f = {'/': 'index.html', '/admin': 'admin.html'}.get(p)
             if not f: return self.send({'error': 'Not found'}, 404)
             with open(os.path.join(BASE, 'static', f), 'rb') as fh:
